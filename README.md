@@ -49,7 +49,8 @@ A hardened multi-arch **RetroArch** browser-accessible Web Desktop container bui
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 603.3 MB, arm64: 1325.1 MB` |
 | Last verified build (UTC) | `2026-11-28` |
-| GHCR mirror | `ghcr.io/dgcosenza/retroarch@sha256:5d253342660e5db88a2541589de7484d2fbf3066759e0820d290e606497b6398` |
+| Published multi-arch digest | `dgcosenza/retroarch@sha256:da3907cd326f25f43ec1f9867be2981de52d9ea715a8a2cf3f809b2a8172df7a` |
+| GHCR mirror | `ghcr.io/dgcosenza/retroarch@sha256:da3907cd326f25f43ec1f9867be2981de52d9ea715a8a2cf3f809b2a8172df7a` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (86 upstream-unfixed) |
 <!-- versions:end -->
