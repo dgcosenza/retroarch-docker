@@ -1,0 +1,186 @@
+# RetroArch — Hardened Debian 13 (trixie-slim) Container Image
+
+[![Daily CI](https://github.com/dgcosenza/retroarch-docker/actions/workflows/daily.yml/badge.svg)](https://github.com/dgcosenza/retroarch-docker/actions/workflows/daily.yml)
+[![OpenSSF Scorecard Workflow](https://github.com/dgcosenza/retroarch-docker/actions/workflows/scorecard.yml/badge.svg)](https://github.com/dgcosenza/retroarch-docker/actions/workflows/scorecard.yml)
+[![Gitleaks Secret Scan](https://github.com/dgcosenza/retroarch-docker/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/dgcosenza/retroarch-docker/actions/workflows/gitleaks.yml)
+[![Public Content Check](https://github.com/dgcosenza/retroarch-docker/actions/workflows/public-check.yml/badge.svg)](https://github.com/dgcosenza/retroarch-docker/actions/workflows/public-check.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dgcosenza/retroarch-docker/badge)](https://scorecard.dev/viewer/?uri=github.com/dgcosenza/retroarch-docker)
+
+[![Trivy + Grype: 0 Fixable CVEs](https://img.shields.io/badge/Trivy%20%2B%20Grype-0%20fixable%20CVEs-brightgreen?logo=trivy&logoColor=white)](https://github.com/dgcosenza/retroarch-docker/security/code-scanning)
+[![Signed: Cosign OIDC](https://img.shields.io/badge/signed-Cosign%20OIDC-blueviolet)](https://github.com/dgcosenza/retroarch-docker#supply-chain-verification)
+[![SLSA Build L3](https://img.shields.io/badge/SLSA-Build%20L3-brightgreen)](https://github.com/dgcosenza/retroarch-docker/attestations)
+[![SBOM: SPDX + CycloneDX](https://img.shields.io/badge/SBOM-SPDX%20%2B%20CycloneDX-0A7BBB?logo=spdx&logoColor=white)](https://github.com/dgcosenza/retroarch-docker/releases/latest)
+[![Base OS](https://img.shields.io/badge/base-Debian%2013%20(trixie--slim)-A81D33?logo=debian&logoColor=white)](https://github.com/dgcosenza/retroarch-docker/blob/main/Dockerfile)
+[![Architectures](https://img.shields.io/badge/arch-amd64%20%7C%20arm64-007ec6?logo=linux&logoColor=white)](https://github.com/dgcosenza/retroarch-docker#supported-architectures)
+[![Healthcheck: CI Verified](https://img.shields.io/badge/healthcheck-CI%20verified-brightgreen?logo=docker&logoColor=white)](https://github.com/dgcosenza/retroarch-docker#healthcheck)
+[![Renovate Enabled](https://img.shields.io/badge/renovate-enabled-1A1F6C?logo=renovate&logoColor=white)](https://github.com/dgcosenza/retroarch-docker/blob/main/renovate.json)
+[![Dependabot Enabled](https://img.shields.io/badge/dependabot-enabled-025E8C?logo=dependabot&logoColor=white)](https://github.com/dgcosenza/retroarch-docker/blob/main/.github/dependabot.yml)
+[![Daily Rebuilds](https://img.shields.io/badge/rebuilds-daily-2088FF?logo=githubactions&logoColor=white)](https://github.com/dgcosenza/retroarch-docker/actions/workflows/daily.yml)
+
+[![Latest Release](https://img.shields.io/github/v/release/dgcosenza/retroarch-docker?label=version&logo=github)](https://github.com/dgcosenza/retroarch-docker/releases/latest)
+[![Release Date](https://img.shields.io/github/release-date/dgcosenza/retroarch-docker?label=released&logo=github)](https://github.com/dgcosenza/retroarch-docker/releases/latest)
+[![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/retroarch-docker?logo=github)](https://github.com/dgcosenza/retroarch-docker/commits/main)
+[![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/retroarch?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/retroarch)
+[![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/retroarch/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/retroarch)
+[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/retroarch-docker/pkgs/container/retroarch)
+[![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/retroarch-docker/blob/main/LICENSE)
+[![Upstream License](https://img.shields.io/badge/upstream-GPL--3.0--or--later-green?logo=opensourceinitiative&logoColor=white)](https://github.com/libretro/RetroArch/blob/master/COPYING)
+[![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/retroarch-docker?logo=github)](https://github.com/dgcosenza/retroarch-docker/issues)
+[![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+
+A hardened multi-arch **RetroArch** browser-accessible Web Desktop container built on **Debian 13 (`trixie-slim`)** with TigerVNC, Openbox, SHA-256-verified static noVNC `1.7.0`, and NGINX HTTP/HTTPS reverse proxy. Maintained by **Daniel G. Cosenza from FNX Labs**.
+
+- **Docker Hub:** [`dgcosenza/retroarch`](https://hub.docker.com/r/dgcosenza/retroarch)
+- **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/retroarch`](https://github.com/dgcosenza/retroarch-docker/pkgs/container/retroarch) (identical signed multi-arch digest)
+- **Source Repository:** [`dgcosenza/retroarch-docker`](https://github.com/dgcosenza/retroarch-docker)
+
+## Overview
+
+`dgcosenza/retroarch` packages **RetroArch** (`1.20.0`) and `retroarch-assets` on **Debian 13 (`trixie-slim`)** inside a hardened browser-accessible TigerVNC + Openbox + noVNC `1.7.0` + NGINX (`:3000` HTTP / `:3001` HTTPS) desktop, pre-configured with `video_driver = "x11"` for virtual display compatibility.
+
+## Current Versions
+
+<!-- versions:start -->
+| Component | Resolved Version |
+| --- | --- |
+| RetroArch | `1.20.0` |
+| Base OS | `Debian 13.8 (trixie-slim)` |
+| Architectures | `linux/amd64, linux/arm64` |
+| Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** |
+<!-- versions:end -->
+
+## Supported Tags
+
+| Tag | Policy | Description |
+| --- | --- | --- |
+| `latest` | Moving | Latest verified multi-arch build passing all CVE, Dive, and smoke gates. |
+| `<version>` (e.g. `1.20.0`) | Moving | Latest verified build for that upstream release. |
+| `<version>-<YYYYMMDD>` | **Immutable** | Date-stamped daily security rebuild. |
+| `sha-<short>` | **Immutable** | Git commit tag from this repository. |
+
+Pin production deployments by immutable digest: `dgcosenza/retroarch@sha256:<digest>` or `ghcr.io/dgcosenza/retroarch@sha256:<digest>`.
+
+## Supported Architectures
+
+| Architecture | Status | Verification |
+| --- | --- | --- |
+| `linux/amd64` | **Published & natively tested** | Native x86_64 build, smoke test, Dive >= 95%, Trivy + Grype 0 fixable CVEs, Cosign OIDC, SLSA L3. |
+| `linux/arm64` | **Published & natively tested** | Native ARM64 build, smoke test, Dive >= 95%, Trivy + Grype 0 fixable CVEs, Cosign OIDC, SLSA L3. |
+
+## Quick Start
+
+> **Volume ownership note:** `docker-compose.example.yml` defaults to a named Docker volume so non-root runtime permissions (`1000:1000`) are initialized automatically; if switching to a host bind mount, pre-create the directory owned by `1000:1000` before `docker compose up -d`.
+
+```bash
+docker run -d --name retroarch --restart unless-stopped \
+  --security-opt no-new-privileges:true --shm-size 1g \
+  -p 127.0.0.1:3000:3000 -p 127.0.0.1:3001:3001 \
+  -e PUID=1000 -e PGID=1000 -e TZ=Etc/UTC \
+  -v retroarch_config:/config \
+  dgcosenza/retroarch:latest
+```
+
+## Compose Example
+
+See [`docker-compose.example.yml`](https://github.com/dgcosenza/retroarch-docker/blob/main/docker-compose.example.yml):
+
+```yaml
+services:
+  retroarch:
+    image: dgcosenza/retroarch:latest
+    container_name: retroarch
+    restart: unless-stopped
+    shm_size: "1gb"
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:3001:3001"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Etc/UTC"
+      TITLE: "RetroArch"
+      CUSTOM_USER: "admin"
+      PASSWORD_FILE: "/run/secrets/retroarch_password"
+    secrets:
+      - retroarch_password
+    volumes:
+      - retroarch_config:/config
+      - retroarch_roms:/roms
+secrets:
+  retroarch_password:
+    file: ./secrets/retroarch_password.txt
+volumes:
+  retroarch_config:
+  retroarch_roms:
+```
+
+## Configuration
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PUID` / `PGID` | `1000` / `1000` | UID and GID mapped to the desktop user `abc`. |
+| `CUSTOM_USER` | `abc` | Username when HTTP Basic Authentication is enabled. |
+| `PASSWORD` / `PASSWORD_FILE` | *(empty)* | Optional password or Docker secret path enabling HTTP Basic Auth on `:3000` / `:3001`. |
+| `SCREEN_WIDTH` / `SCREEN_HEIGHT` | `1440` / `900` | Initial virtual display geometry (`AcceptSetDesktopSize=1` resizes dynamically). |
+| `TITLE` | `RetroArch` | Browser tab title in the noVNC web client. |
+| `TZ` | `Etc/UTC` | Container timezone. |
+
+**Ports:** `3000/tcp` (HTTP noVNC), `3001/tcp` (HTTPS noVNC). **Volumes:** `/config`, `/roms`. **User:** `abc` (`PUID:PGID`, default `1000:1000` via `setpriv`). **PID 1:** `tini`.
+
+## Healthcheck
+
+```dockerfile
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+  CMD ["sh", "-c", "curl -sk -o /dev/null -w '%{http_code}' --max-time 5 https://127.0.0.1:3001/ | grep -qE '^(200|301|302|401)$'"]
+```
+
+Probes `https://127.0.0.1:3001/` and verifies TLS + NGINX + noVNC readiness (`200` or `401` when Basic Auth is active).
+
+## Web Desktop Architecture & Authentication
+
+1. Connect over HTTPS at `https://127.0.0.1:3001/` (or place behind a TLS reverse proxy on `:3000`).
+2. Provide `PASSWORD_FILE=/run/secrets/...` to enforce bcrypt HTTP Basic Authentication via NGINX.
+
+## Supply-Chain Verification
+
+```bash
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/retroarch-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  ghcr.io/dgcosenza/retroarch:latest
+
+gh attestation verify oci://ghcr.io/dgcosenza/retroarch:latest --owner dgcosenza
+```
+
+## Security
+
+- **0 fixable vulnerabilities of any severity:** Hard-gated in CI by **Trivy** (`UNKNOWN`–`CRITICAL`, `--ignore-unfixed`, exit 1) and **Grype** on the Syft SPDX SBOM (`--only-fixed --fail-on negligible`) on both `amd64` and `arm64`.
+- **Hardened runtime:** Runs under `tini` PID 1 with least-privilege capabilities and `no-new-privileges:true`.
+- Report issues via [`SECURITY.md`](https://github.com/dgcosenza/retroarch-docker/blob/main/SECURITY.md).
+
+## Build Locally
+
+```bash
+docker buildx build --platform linux/amd64 --load -t dgcosenza/retroarch:local .
+./tests/smoke.sh dgcosenza/retroarch:local
+```
+
+## Update Policy
+
+[`.github/workflows/daily.yml`](https://github.com/dgcosenza/retroarch-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:50 UTC** with `--no-cache`: refreshes the `debian:13.8-slim` digest and OS security patches, runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`, publishes identical Cosign-signed SLSA L3 digests to Docker Hub and GHCR (plus optional Quay.io, GitLab, Codeberg, and Amazon ECR Public mirrors when configured), creates a signed GitHub Release, syncs docs & Docker Hub overview, and manages a single `ci-failure` issue.
+
+## Design Decisions
+
+- **X11 video driver pre-seeded:** Automatically configures `video_driver = "x11"` and `menu_driver = "rgui"` so RetroArch renders cleanly in TigerVNC without hardware Vulkan/GLX requirements.
+- **Non-root execution:** Runs as `abc` (`1000:1000`).
+
+## License
+
+Packaging, scripts, workflows, and documentation (`packaging: MIT`, `upstream: GPL-3.0-or-later`) are licensed under the [MIT License](https://github.com/dgcosenza/retroarch-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**. Third-party upstream notices: [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/retroarch-docker/blob/main/THIRD-PARTY-NOTICES.md).
+
+## Credits
+
+Maintained by **Daniel G. Cosenza from FNX Labs**. Upstream project: [libretro/RetroArch](https://github.com/libretro/RetroArch/blob/master/COPYING).
