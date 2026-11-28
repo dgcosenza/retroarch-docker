@@ -46,8 +46,11 @@ A hardened multi-arch **RetroArch** browser-accessible Web Desktop container bui
 | RetroArch | `1.20.0` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
+| Uncompressed size (per arch) | `amd64: 603.3 MB, arm64: 1325.1 MB` |
+| Last verified build (UTC) | `2026-11-28` |
+| GHCR mirror | `ghcr.io/dgcosenza/retroarch@sha256:da0c08975bc323357cd4b50f746743bec29edb4154325ec9e38d11bfb3832763` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (86 upstream-unfixed) |
 <!-- versions:end -->
 
 ## Supported Tags
