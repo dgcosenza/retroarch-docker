@@ -1,0 +1,29 @@
+services:
+  retroarch:
+    image: dgcosenza/retroarch:latest
+    container_name: retroarch
+    restart: unless-stopped
+    shm_size: "1gb"
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:3001:3001"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Etc/UTC"
+      TITLE: "RetroArch"
+      CUSTOM_USER: "admin"
+      PASSWORD_FILE: "/run/secrets/retroarch_password"
+    secrets:
+      - retroarch_password
+    volumes:
+      - retroarch_config:/config
+      - retroarch_roms:/roms
+secrets:
+  retroarch_password:
+    file: ./secrets/retroarch_password.txt
+volumes:
+  retroarch_config:
+  retroarch_roms:
