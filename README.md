@@ -48,9 +48,9 @@ A hardened multi-arch **RetroArch** browser-accessible Web Desktop container bui
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 603.3 MB, arm64: 1325.1 MB` |
-| Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/retroarch@sha256:da3907cd326f25f43ec1f9867be2981de52d9ea715a8a2cf3f809b2a8172df7a` |
-| GHCR mirror | `ghcr.io/dgcosenza/retroarch@sha256:da3907cd326f25f43ec1f9867be2981de52d9ea715a8a2cf3f809b2a8172df7a` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published multi-arch digest | `dgcosenza/retroarch@sha256:07f30d9ca52a4235c2f3578ad85aecc13bfd9c574a81c9cc9863a5ed9565279d` |
+| GHCR mirror | `ghcr.io/dgcosenza/retroarch@sha256:07f30d9ca52a4235c2f3578ad85aecc13bfd9c574a81c9cc9863a5ed9565279d` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (86 upstream-unfixed) |
 <!-- versions:end -->
