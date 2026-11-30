@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/retroarch-docker?logo=github)](https://github.com/dgcosenza/retroarch-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/retroarch?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/retroarch)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/retroarch/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/retroarch)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/retroarch-docker/pkgs/container/retroarch)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/retroarch-docker/pkgs/container/retroarch)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/retroarch-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-GPL--3.0--or--later-green?logo=opensourceinitiative&logoColor=white)](https://github.com/libretro/RetroArch/blob/master/COPYING)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/retroarch-docker?logo=github)](https://github.com/dgcosenza/retroarch-docker/issues)
@@ -33,6 +33,7 @@ A hardened multi-arch **RetroArch** browser-accessible Web Desktop container bui
 
 - **Docker Hub:** [`dgcosenza/retroarch`](https://hub.docker.com/r/dgcosenza/retroarch)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/retroarch`](https://github.com/dgcosenza/retroarch-docker/pkgs/container/retroarch) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/retroarch`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/retroarch-docker`](https://github.com/dgcosenza/retroarch-docker)
 
 ## Overview
@@ -51,6 +52,7 @@ A hardened multi-arch **RetroArch** browser-accessible Web Desktop container bui
 | Last verified build (UTC) | `2026-11-29` |
 | Published multi-arch digest | `dgcosenza/retroarch@sha256:58d070de79118d57ef6babf236aa21fada844046eeb72b9191500569fedca4e9` |
 | GHCR mirror | `ghcr.io/dgcosenza/retroarch@sha256:58d070de79118d57ef6babf236aa21fada844046eeb72b9191500569fedca4e9` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/retroarch@sha256:58d070de79118d57ef6babf236aa21fada844046eeb72b9191500569fedca4e9` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (86 upstream-unfixed) |
 <!-- versions:end -->
@@ -175,7 +177,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/retroarch:local .
 
 ## Update Policy
 
-[`.github/workflows/daily.yml`](https://github.com/dgcosenza/retroarch-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:50 UTC** with `--no-cache`: refreshes the `debian:13.8-slim` digest and OS security patches, runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`, publishes identical Cosign-signed SLSA L3 digests to Docker Hub and GHCR (plus optional Quay.io, GitLab, Codeberg, and Amazon ECR Public mirrors when configured), creates a signed GitHub Release, syncs docs & Docker Hub overview, and manages a single `ci-failure` issue.
+[`.github/workflows/daily.yml`](https://github.com/dgcosenza/retroarch-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:50 UTC** with `--no-cache`: refreshes the `debian:13.8-slim` digest and OS security patches, runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`, publishes identical Cosign-signed SLSA L3 digests to Docker Hub, GHCR, and GitLab Container Registry, creates a signed GitHub Release, syncs docs & Docker Hub overview, and manages a single `ci-failure` issue.
 
 ## Design Decisions
 
