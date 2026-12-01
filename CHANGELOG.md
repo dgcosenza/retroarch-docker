@@ -5,6 +5,17 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [1.20.0] — 2026-12-01
+
+### Automated Daily Build
+- Verified components: RetroArch `1.20.0`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (90 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/retroarch@sha256:6a4de34ab24ad57f259d3e5f115415f19518b77d2cd25a8f81c4a14b50930c12` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [1.20.0] — 2026-11-30
 
 ### Automated Daily Build
