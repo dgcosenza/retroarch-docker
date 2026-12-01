@@ -33,7 +33,7 @@ A hardened multi-arch **RetroArch** browser-accessible Web Desktop container bui
 
 - **Docker Hub:** [`dgcosenza/retroarch`](https://hub.docker.com/r/dgcosenza/retroarch)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/retroarch`](https://github.com/dgcosenza/retroarch-docker/pkgs/container/retroarch) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/retroarch`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/retroarch`](https://gitlab.com/dgcosenza/containers/container_registry/13089873) (identical signed digest)
 - **Source Repository:** [`dgcosenza/retroarch-docker`](https://github.com/dgcosenza/retroarch-docker)
 
 ## Overview
@@ -58,6 +58,8 @@ A hardened multi-arch **RetroArch** browser-accessible Web Desktop container bui
 <!-- versions:end -->
 
 ## Supported Tags
+
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/retroarch`), **GHCR** (`ghcr.io/dgcosenza/retroarch`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/retroarch`).
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -158,6 +160,8 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/retroarch-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   ghcr.io/dgcosenza/retroarch:latest
+
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/retroarch:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/retroarch:latest)
 
 gh attestation verify oci://ghcr.io/dgcosenza/retroarch:latest --owner dgcosenza
 ```
