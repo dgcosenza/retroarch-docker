@@ -5,6 +5,17 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [1.20.0] — 2026-12-06
+
+### Automated Daily Build
+- Verified components: RetroArch `1.20.0`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
+- CVEs resolved since previous scan: `CVE-2026-125201`, `CVE-2026-125202`, `CVE-2026-125203`, `CVE-2026-125204`, `CVE-2026-125209`, `CVE-2026-125212`, `CVE-2026-125213`, `CVE-2026-125214`, `CVE-2026-125229`, `CVE-2026-125233`, `CVE-2026-125244`, `CVE-2026-125250`, `CVE-2026-125259`, `CVE-2026-125262`, `CVE-2026-125267`, `CVE-2026-135706`, `CVE-2026-135709`, `CVE-2026-135722`, `CVE-2026-135723`, `CVE-2026-135725`, `CVE-2026-135734`, `CVE-2026-135736`, `CVE-2026-135737`, `CVE-2026-135738`, `CVE-2026-135739`, `CVE-2026-135740`, `CVE-2026-135742`, `CVE-2026-135743`, `CVE-2026-137907`, `CVE-2026-58049`, `CVE-2026-64830`, `CVE-2026-64832`, `CVE-2026-64833`, `CVE-2026-64834`, `CVE-2026-64835`, `CVE-2026-66036`, `CVE-2026-66039`, `CVE-2026-66040`, `CVE-2026-66041`, `CVE-2026-70628`, `CVE-2026-70632`, `CVE-2026-75141`, `CVE-2026-75142`, `CVE-2026-75143`, `CVE-2026-75144`, `CVE-2026-75146`.
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/retroarch@sha256:e58c6d11b4ab51da90ce02e7b0e13081b2f5681257bba4d6c9a8a5215edd87e5` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [1.20.0] — 2026-12-05
 
 ### Automated Daily Build
