@@ -51,10 +51,10 @@ A hardened multi-arch **RetroArch** browser-accessible Web Desktop container bui
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 602.3 MB, arm64: 1322.3 MB` |
-| Last verified build (UTC) | `2026-12-21` |
-| Published multi-arch digest | `dgcosenza/retroarch@sha256:2382dd8b56b5bc9015e47567c692e6456bc8a77df8c66e0398e72135ff5d08ad` |
-| GHCR mirror | `ghcr.io/dgcosenza/retroarch@sha256:2382dd8b56b5bc9015e47567c692e6456bc8a77df8c66e0398e72135ff5d08ad` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/retroarch@sha256:2382dd8b56b5bc9015e47567c692e6456bc8a77df8c66e0398e72135ff5d08ad` |
+| Last verified build (UTC) | `2026-12-22` |
+| Published multi-arch digest | `dgcosenza/retroarch@sha256:9be6a56b347aecd2663545126fdacc00f9a11f2340640f8219db86c044700ae2` |
+| GHCR mirror | `ghcr.io/dgcosenza/retroarch@sha256:9be6a56b347aecd2663545126fdacc00f9a11f2340640f8219db86c044700ae2` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/retroarch@sha256:9be6a56b347aecd2663545126fdacc00f9a11f2340640f8219db86c044700ae2` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (61 upstream-unfixed) |
 <!-- versions:end -->
